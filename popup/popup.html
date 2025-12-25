@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web to Markdown</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="popup-header">
+    <div class="header-left">
+      <h1 class="app-title">🌐 Web to Markdown</h1>
+    </div>
+    <button id="settings-btn" class="icon-button" title="设置">
+      ⚙️
+    </button>
+  </header>
+
+  <!-- Page Info Card -->
+  <section class="page-info-section">
+    <div class="page-icon">📄</div>
+    <div class="page-details">
+      <div id="page-title" class="page-title" title="页面标题">
+        加载中...
+      </div>
+      <div id="page-url" class="page-url" title="页面 URL">
+        ...
+      </div>
+    </div>
+  </section>
+
+  <!-- Status Indicator -->
+  <section class="status-section">
+    <div id="status-indicator" class="status-indicator idle">
+      <span class="status-icon">⏳</span>
+      <span id="status-text" class="status-text">检测中...</span>
+    </div>
+  </section>
+
+  <!-- Action Buttons -->
+  <section class="actions-section">
+    <button id="convert-btn" class="btn btn-primary" disabled>
+      <span class="btn-icon">🔄</span>
+      <span class="btn-text">转换</span>
+    </button>
+  </section>
+
+  <!-- History Section -->
+  <section class="history-section">
+    <div class="section-header">
+      <span class="section-title">📊 转换历史</span>
+      <span id="history-count" class="section-count">(0)</span>
+    </div>
+
+    <ul id="history-list" class="history-list">
+      <li class="history-empty">暂无历史记录</li>
+    </ul>
+
+    <button id="view-all-btn" class="view-all-btn">查看全部 →</button>
+  </section>
+
+  <!-- Notification -->
+  <div id="notification" class="notification" style="display: none;">
+    <span id="notification-icon" class="notification-icon">✅</span>
+    <span id="notification-message" class="notification-message"></span>
+    <button id="notification-close" class="notification-close">✕</button>
+  </div>
+
+  <!-- Scripts -->
+  <script src="popup.js"></script>
+</body>
+</html>

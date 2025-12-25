@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web to Markdown - 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>⚙️ 设置</h1>
+      <button id="back-btn" class="btn-back">← 返回</button>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+      <button class="nav-item active" data-section="general">通用设置</button>
+      <button class="nav-item" data-section="conversion">转换选项</button>
+      <button class="nav-item" data-section="history">历史记录</button>
+      <button class="nav-item" data-section="about">关于</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- General Settings -->
+      <section id="section-general" class="section active">
+        <h2>通用设置</h2>
+
+        <div class="setting-group">
+          <label class="setting-label">
+            <span>自动转换</span>
+            <input type="checkbox" id="auto-convert">
+          </label>
+          <p class="setting-desc">访问网页时自动转换为 Markdown</p>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">默认保存路径</label>
+          <input type="text" id="save-path" class="setting-input" placeholder="~/Documents/WebMarkdown/">
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">文件名模板</label>
+          <input type="text" id="filename-template" class="setting-input" placeholder="{domain}_{title}_{timestamp}.md">
+          <p class="setting-desc">可用变量: {domain}, {title}, {timestamp}, {date}</p>
+        </div>
+
+        <div class="setting-actions">
+          <button id="save-settings-btn" class="btn btn-primary">保存设置</button>
+          <button id="reset-settings-btn" class="btn btn-secondary">重置默认</button>
+        </div>
+      </section>
+
+      <!-- Conversion Options -->
+      <section id="section-conversion" class="section">
+        <h2>转换选项</h2>
+
+        <div class="setting-group">
+          <label class="setting-label">
+            <span>保留图片链接</span>
+            <input type="checkbox" id="preserve-images">
+          </label>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">
+            <span>保留表格格式</span>
+            <input type="checkbox" id="preserve-tables">
+          </label>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label">
+            <span>添加元数据（YAML front matter）</span>
+            <input type="checkbox" id="add-metadata">
+          </label>
+        </div>
+
+        <div class="setting-actions">
+          <button id="save-conversion-btn" class="btn btn-primary">保存设置</button>
+        </div>
+      </section>
+
+      <!-- History -->
+      <section id="section-history" class="section">
+        <h2>历史记录</h2>
+
+        <div class="history-stats">
+          <p>总计：<span id="history-total">0</span> 条记录</p>
+        </div>
+
+        <div class="setting-actions">
+          <button id="clear-history-btn" class="btn btn-danger">清除所有历史</button>
+        </div>
+
+        <div id="history-list" class="history-list-full"></div>
+      </section>
+
+      <!-- About -->
+      <section id="section-about" class="section">
+        <h2>关于</h2>
+
+        <div class="about-info">
+          <h3>Web to Markdown Converter</h3>
+          <p>版本：1.0.0</p>
+          <p>自动将浏览的网页转换为 Markdown 格式并保存到本地</p>
+
+          <div class="about-links">
+            <a href="#" class="link">GitHub</a>
+            <a href="#" class="link">文档</a>
+            <a href="#" class="link">许可证</a>
+          </div>
+
+          <div class="about-credits">
+            <h4>致谢</h4>
+            <ul>
+              <li>Turndown - HTML 转 Markdown 库</li>
+              <li>Readability - 内容提取算法</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+</html>

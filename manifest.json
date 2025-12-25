@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Web to Markdown Converter",
+  "version": "1.0.0",
+  "description": "自动将浏览的网页转换为 Markdown 格式并保存到本地。支持知乎、CSDN、微信公众号、掘金等平台。",
+  "permissions": [
+    "storage",
+    "tabs",
+    "offscreen",
+    "downloads"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content-script.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "options_page": "options/options.html",
+  "icons": {
+    "16": "assets/icons/icon16.png",
+    "48": "assets/icons/icon48.png",
+    "128": "assets/icons/icon128.png"
+  }
+}
